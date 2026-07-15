@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/listatudo-app/sw.js', { scope: '/listatudo-app/' })})}

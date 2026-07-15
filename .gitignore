@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# caches de build
+*.tsbuildinfo
+
+# pacote de skills UI/UX Pro Max (ferramenta de dev, não faz parte do app)
+.claude/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
