@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design System ListaTudo — tokens semânticos (UI/UX Pro Max: Flat / touch-first).
+  Marca verde-fresco + acento âmbar. Tema claro e escuro pareados.
+  Troca automática por prefers-color-scheme; override manual via <html data-theme>.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Superfícies e texto — TEMA CLARO (padrão) */
+  --bg: #ecfdf5; /* verde bem claro */
+  --surface: #ffffff;
+  --surface-2: #f0f8f6;
+  --input-bg: #f8fafc;
+  --fg: #0f172a; /* slate-900 */
+  --muted-fg: #475569; /* slate-600 — 7:1 em branco */
+  --subtle-fg: #64748b; /* slate-500 */
+  --border: #d5e8e1;
+  --border-strong: #cbd5e1;
+  --press: rgba(2, 44, 34, 0.06);
+
+  /* Marca */
+  --primary: #059669; /* verde — acentos, bordas ativas, ícones */
+  --primary-btn: #047857; /* botão preenchido (texto branco AA 4.9:1) */
+  --primary-soft: rgba(5, 150, 105, 0.12);
+  --on-primary: #ffffff;
+  --accent: #d97706; /* âmbar */
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --on-accent: #ffffff;
+
+  /* Semânticos */
+  --success: #047857;
+  --success-soft: rgba(4, 120, 87, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --ring: #059669;
+}
+
+/* TEMA ESCURO — via preferência do sistema… */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f172a; /* slate-900 */
+    --surface: #1e293b; /* slate-800 */
+    --surface-2: #334155; /* slate-700 */
+    --input-bg: #0f172a;
+    --fg: #f1f5f9; /* slate-100 */
+    --muted-fg: #94a3b8; /* slate-400 */
+    --subtle-fg: #64748b; /* slate-500 */
+    --border: #334155; /* slate-700 */
+    --border-strong: #475569; /* slate-600 */
+    --press: rgba(255, 255, 255, 0.06);
+
+    --primary: #10b981; /* emerald-500 — mais claro p/ contraste no escuro */
+    --primary-btn: #059669;
+    --primary-soft: rgba(16, 185, 129, 0.16);
+    --accent: #f59e0b; /* âmbar-400 no escuro */
+    --accent-soft: rgba(245, 158, 11, 0.18);
+
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --ring: #34d399;
+  }
+}
+
+/* …e override manual (caso um dia exista um seletor de tema) */
+:root[data-theme='dark'] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #334155;
+  --input-bg: #0f172a;
+  --fg: #f1f5f9;
+  --muted-fg: #94a3b8;
+  --subtle-fg: #64748b;
+  --border: #334155;
+  --border-strong: #475569;
+  --press: rgba(255, 255, 255, 0.06);
+  --primary: #10b981;
+  --primary-btn: #059669;
+  --primary-soft: rgba(16, 185, 129, 0.16);
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.18);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --ring: #34d399;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+@layer base {
+  /* Rubik nos títulos, Nunito Sans no corpo — sem tocar em cada componente. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Foco visível para navegação por teclado (acessibilidade). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Cursor de clique em elementos interativos (uso no navegador). */
+  button:not(:disabled),
+  [role='button'],
+  a[href],
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* Respeita as safe-areas do iPhone (notch e home bar) */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+.pb-safe-fab {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem);
+}
+
+/* Esconde a barra de rolagem mantendo o scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Impede seleção acidental de texto em botões/labels de toque */
+button,
+label {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Campo de formulário padrão (tokens — funciona nos dois temas). */
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--input-bg);
+  padding: 0.75rem 1rem;
+  color: var(--fg);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.input::placeholder {
+  color: var(--subtle-fg);
+}
+.input:focus {
+  border-color: var(--ring);
+}
+select.input {
+  appearance: none;
+}
+
+/* Respeita quem pede menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
