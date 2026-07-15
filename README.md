@@ -134,7 +134,7 @@ scripts/         # postbuild.mjs (404.html + .nojekyll para o GitHub Pages)
 docs/            # screenshots do README
 ```
 
-## ✅ Funcionalidades (Fase 0 + Fase 1)
+## ✅ Funcionalidades
 
 - ✅ PWA instalável e **100% offline** (app shell em precache).
 - ✅ Múltiplas listas com **tipo e cor característica**.
@@ -146,11 +146,6 @@ docs/            # screenshots do README
 - ✅ Duplicar lista, reiniciar (desmarca tudo), arquivar, excluir.
 - ✅ Configurações: comportamento de comprados, **exportar/importar backup (JSON)**, tutorial iPhone.
 - ✅ **Design system claro + escuro** com troca automática.
-
-## 🔭 Próximas fases
-
-- **Fase 2:** importar `.xlsx`/`.csv` (SheetJS), modelos/templates, exportar planilha.
-- **Fase 3:** sincronização/backup em nuvem, "modo compra", busca global, exportar PDF.
 
 ---
 
