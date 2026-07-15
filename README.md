@@ -59,7 +59,7 @@ src/
 public/          # ícones do PWA (favicon.svg, pwa-192/512, apple-touch)
 ```
 
-## Funcionalidades (Fase 0 + Fase 1)
+## Funcionalidades
 
 - ✅ PWA instalável e **100% offline** (app shell em precache).
 - ✅ Múltiplas listas com **tipo e cor característica** (móveis, eletro, utensílios, mercado, sacolão, livre).
@@ -72,11 +72,3 @@ public/          # ícones do PWA (favicon.svg, pwa-192/512, apple-touch)
 - ✅ Configurações: comportamento de comprados, **exportar/importar backup (JSON)**, tutorial iPhone.
 - ✅ **Seed** a partir da planilha real, sem duplicar.
 
-## Próximas fases
-
-- **Fase 2:** importar `.xlsx`/`.csv` (SheetJS), modelos/templates, exportar planilha, toggle planejado × real mais rico.
-- **Fase 3:** sincronização/backup em nuvem (Supabase/Firebase), autocomplete de itens frequentes avançado, "modo compra", busca global, exportar PDF.
-
----
-
-Feito em português 🇧🇷 · moeda e datas em pt-BR (R$).
